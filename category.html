@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Category Summary</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f6f3f9 ;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    width:320px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+h2{
+    margin-bottom:5px;
+}
+
+.subtitle{
+    color:gray;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+canvas{
+    margin-top:10px;
+}
+
+.next-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    padding:10px 20px;
+    background:#6c5ce7;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>📊 Report</h2>
+<p class="subtitle">Category-wise expense distribution (%)</p>
+
+<canvas id="pieChart" width="250" height="250"></canvas>
+
+</div>
+
+<button class="next-btn" onclick="goNext()">Next →</button>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+// ✅ LOAD DATA FROM LOCAL STORAGE
+function loadChart(){
+
+    let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+    let categoryMap = {};
+
+    let totalExpense = 0;
+
+    // 🔥 Only expenses (negative values)
+    transactions.forEach(t => {
+
+        let amt = Number(t.amount);
+
+        if(isNaN(amt)) return;
+
+        if(amt < 0){
+
+            let category = t.category;
+
+            let value = Math.abs(amt);
+
+            totalExpense += value;
+
+            if(categoryMap[category]){
+                categoryMap[category] += value;
+            }else{
+                categoryMap[category] = value;
+            }
+        }
+    });
+
+    // 🔥 Convert to %
+    let labels = [];
+    let data = [];
+
+    for(let key in categoryMap){
+
+        let percent = ((categoryMap[key] / totalExpense) * 100).toFixed(1);
+
+        labels.push(key + " (" + percent + "%)");
+        data.push(categoryMap[key]);
+    }
+
+    // अगर data empty है
+    if(labels.length === 0){
+        labels = ["No Data"];
+        data = [1];
+    }
+
+    // 🎯 CREATE PIE CHART
+    new Chart(document.getElementById("pieChart"), {
+        type: "pie",
+        data: {
+            labels: labels,
+            datasets: [{
+                data: data,
+                backgroundColor: [
+                    "#ff4d4d",
+                    "#6c5ce7",
+                    "#00b894",
+                    "#fdcb6e",
+                    "#0984e3"
+                ]
+            }]
+        }
+    });
+
+}
+
+// NEXT BUTTON
+function goNext(){
+    window.location.href = "logout.html"; // change if needed
+}
+
+window.onload = loadChart;
+
+</script>
+
+</body>
+</html>

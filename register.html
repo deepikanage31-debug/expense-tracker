@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Form</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+         .container{
+display:grid;
+justify-content:center;
+align-items:center;
+height:100vh;
+width: 100%;
+background:#f4f4f4;
+}
+
+.form-container{
+background:white;
+padding-left:20px;
+padding-right:20px; ;
+width:350px;
+box-shadow:0 0 10px gray;
+}
+
+/* Make form vertical */
+form{
+display:flex;
+flex-direction:column;
+}
+
+.input-group{
+display:flex;
+flex-direction:column;
+margin-bottom:20px;
+}
+
+input{
+padding:8px;
+margin-top:10px;
+width:100%;
+box-sizing: border-box;
+}
+
+.register-btn{
+
+margin: 0;
+background:#9b6cf1;
+color:white;
+border:none;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+    <div class="form-container">
+        <h1>Register</h1>
+
+               <p style="text-align: center;">kindly fill in this form to register.</p>
+               
+        <form onsubmit="register(event)">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" 
+                name="username" placeholder="Enter username" required>
+            </div>
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter email" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" required>
+            </div>
+            <div class="input-group">
+                <label for="repeat-password">Repeat Password</label>
+                <input type="password" id="repeat-password" name="repeat-password" placeholder="Repeat password" required>
+            </div>
+            <button type="submit" class="register-btn">Register</button>
+            <p id="message"></p>
+            <p class="login-link">Already have an account? <a href="login.html">Login.</a></p>
+        </form>
+        </div>
+    </div>
+    <script>
+        
+function register(event){
+event.preventDefault();
+
+let user = document.getElementById("username").value.trim();
+let email = document.getElementById("email").value.trim();
+let pass = document.getElementById("password").value.trim();
+let repeat = document.getElementById("repeat-password").value.trim();
+
+if(pass !== repeat){
+document.getElementById("message").style.color="red";
+document.getElementById("message").innerText="Passwords do not match ❌";
+return;
+}
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+users.push({
+username:user,
+email:email,
+password:pass
+});
+
+localStorage.setItem("users", JSON.stringify(users));
+
+document.getElementById("message").style.color="green";
+document.getElementById("message").innerText="Registration Successful ✅";
+
+// clear
+document.getElementById("username").value="";
+document.getElementById("email").value="";
+document.getElementById("password").value="";
+document.getElementById("repeat-password").value="";
+
+
+}
+
+</script>
+    </script>
+</body>
+</html>

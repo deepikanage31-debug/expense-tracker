@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Transaction</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background:#f5f5f5;
+}
+
+/* HEADER */
+.header{
+    background:#9b6cf1;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:20px;
+}
+
+/* TABLE */
+.container{
+    margin:40px;
+}
+
+table{
+    width:100%;
+    border-collapse: collapse;
+    background:white;
+}
+
+th, td{
+    padding:10px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+/* BUTTONS */
+.save-btn{
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    padding:12px 20px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.next-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    padding:12px 20px;
+    background:blue;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">Expense Tracker</div>
+
+<div class="container">
+
+<h2 style="text-align:center;">Transaction Histroy</h2>
+
+<table id="expenseTable">
+<thead>
+<tr>
+    <th>Date</th>
+    <th>Category</th>
+    <th>Amount (₹)</th>
+    <th>Expenses Name</th>
+</tr>
+</thead>
+
+<tbody id ="histroy Table"></tbody>
+
+</table>
+
+</div>
+
+<!-- BUTTONS -->
+<button class="save-btn" onclick="saveData()">💾 Save</button>
+<button class="next-btn" onclick="goNext()">➡ Next</button>
+
+<script>
+
+// LOAD DATA
+function loadData(){
+
+    let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+    let table = document.querySelector("#expenseTable tbody");
+
+    table.innerHTML = "";
+
+    expenses.forEach(e=>{
+        table.innerHTML += `
+        <tr>
+            <td>${e.date || "-"}</td>
+            <td>${e.category}</td>
+            <td>₹ ${e.amount}</td>
+            <td>${e.title}</td>
+        </tr>
+        `;
+    });
+}
+
+// SAVE BUTTON (FIXED CONDITION)
+function saveData(){
+
+    let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+    // ❌ अगर data नहीं है
+    if(expenses.length === 0){
+        alert("⚠ Please add expense first!");
+        return;
+    }
+
+    // ✅ अगर data है तभी success
+    alert("Saved Successfully ✅");
+}
+
+// NEXT BUTTON
+function goNext(){
+
+    let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+    // optional check
+    if(expenses.length === 0){
+        alert("⚠ Please add expense before next!");
+        return;
+    }
+
+    window.location.href = "budgetdetail.html";
+}
+
+// AUTO LOAD
+window.onload = loadData;
+
+</script>
+
+</body>
+</html>

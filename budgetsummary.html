@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Budget Summary</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f5f5f5;
+    text-align:center;
+}
+
+.container{
+    width:70%;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-top:40px;
+}
+
+.card{
+    padding:15px;
+    margin:10px;
+    border-radius:8px;
+    color:white;
+}
+
+.total{background:#007bff;}
+.expense{background:#ff5c5c;}
+.remaining{background:#28a745;}
+
+.progress{
+    width:100%;
+    background:#ddd;
+    height:20px;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:15px;
+}
+
+.bar{
+    height:100%;
+    background:green;
+}
+
+.status{
+    font-size:18px;
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📊 Budget Summary</h2>
+
+<div class="card total">
+    Total Budget: ₹ <span id="totalBudget">0</span>
+</div>
+
+<div class="card expense">
+    Total Expense: ₹ <span id="totalExpense">0</span>
+</div>
+
+<div class="card remaining">
+    Remaining Balance: ₹ <span id="remaining">0</span>
+</div>
+
+<!-- Progress Bar -->
+<div class="progress">
+    <div class="bar" id="progressBar"></div>
+</div>
+
+<p class="status" id="statusText"></p>
+
+</div>
+
+<script>
+
+function loadSummary(){
+
+    let budgets = JSON.parse(localStorage.getItem("budgets")) || [];
+    let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+    let totalBudget = 0;
+    let totalExpense = 0;
+
+    budgets.forEach(b => totalBudget += Number(b.amount));
+    expenses.forEach(e => totalExpense += Number(e.amount));
+
+    let remaining = totalBudget - totalExpense;
+
+    let percent = totalBudget > 0 
+        ? (totalExpense / totalBudget) * 100 
+        : 0;
+
+    document.getElementById("totalBudget").innerText = totalBudget;
+    document.getElementById("totalExpense").innerText = totalExpense;
+    document.getElementById("remaining").innerText = remaining;
+
+    document.getElementById("progressBar").style.width = percent + "%";
+
+    let status = "";
+
+    if(percent < 70){
+        status = "✅ Safe";
+    } 
+    else if(percent < 100){
+        status = "⚠️ Warning";
+    } 
+    else{
+        status = "❌ Budget Exceeded";
+    }
+
+    document.getElementById("statusText").innerText = status;
+}
+
+window.onload = loadSummary;
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background:#f5f5f5;
+}
+
+/* HEADER */
+.header{
+    background:#9b6cf1;
+    color:white;
+    padding:15px;
+    display:flex;
+    align-items:center;
+}
+
+/* MENU ICON */
+.menu-icon{
+    font-size:22px;
+    cursor:pointer;
+    margin-right:15px;
+}
+
+/* TITLE */
+.title{
+    flex:1;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* SIDEBAR */
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-250px;
+    width:250px;
+    height:100%;
+    background:#333;
+    color:white;
+    padding-top:60px;
+    transition:0.3s;
+}
+
+/* ACTIVE SIDEBAR */
+.sidebar.active{
+    left:0;
+}
+
+.sidebar a{
+    display:block;
+    padding:12px;
+    color:white;
+    text-decoration:none;
+}
+
+.sidebar a:hover{
+    background:#575757;
+}
+
+/* MAIN CONTENT */
+.container{
+    text-align:center;
+    margin-top:100px;
+}
+
+/* BUTTON */
+.add-btn{
+    padding:12px 20px;
+    background:purple;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.add-btn:hover{
+    background:#6a0dad;
+}
+
+.welcome-text{
+    font-size: 35px;
+    font-weight: bold;
+    color: #3e343e;
+    text-align: center;
+    margin-top: 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar">
+    <a href="profile.html">👤Profile</a>
+    <a href="dash.html">🏠 Home</a>
+    <a href="MExpense.html">💰 Manage Expenses</a>
+    <a href="category.html">📊 Report</a>
+    <a href="logout.html"> 🚪Logout</a>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    <div class="title">Expense Tracker</div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+
+<h3 id ="welcomeMsg"
+class="welcome-text"></h3>
+
+<button class="add-btn" onclick="goToAdd()">➕ Add New Expense</button>
+
+</div>
+
+<script>
+
+// TOGGLE SIDEBAR
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+// Show logged in user
+let user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+if(user){
+    document.getElementById("welcomeMsg").innerText =
+        "Welcome " + user.username + " to the Dashboard";
+}
+// REDIRECT
+function goToAdd(){
+    window.location.href = "MExpense.html";
+}
+
+
+// OUTSIDE CLICK CLOSE
+document.addEventListener("click", function(e){
+    let sidebar = document.getElementById("sidebar");
+    let menu = document.querySelector(".menu-icon");
+
+    if(!sidebar.contains(e.target) && !menu.contains(e.target)){
+        sidebar.classList.remove("active");
+    }
+});
+
+</script>
+
+</body>
+</html>

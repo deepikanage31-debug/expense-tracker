@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Manage Expenses</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f5f5f5;
+    text-align:center;
+}
+
+/* Back Button (left bottom) */
+.back-btn{
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: black;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+/* Save & Next Button (right bottom) */
+.next-btn{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: green;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-top:30px;
+}
+
+input, select{
+    padding:8px;
+    margin:5px;
+}
+
+button{
+    padding:8px 12px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.add-btn{
+    background:purple;
+    color:white;
+}
+
+.edit-btn{
+    background:orange;
+    color:white;
+}
+
+.delete-btn{
+    background:red;
+    color:white;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:10px;
+    border:1px solid #ddd;
+}
+
+th{
+    background:#333;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<h2>💰 Manage Expenses</h2>
+
+<div class="container">
+
+<!-- FORM -->
+<div class="form">
+
+<input type="text" id="title" placeholder="Expense Name">
+
+<select id="category">
+    <option>Select Category</option>
+    <option>Food</option>
+    <option>Transport</option>
+    <option>Shopping</option>
+    <option>Bills</option>
+    <option>Rent</option>
+      <option>Cold Drink</option>
+    <option>Entertainment</option>
+    <option>Others</option>
+</select>
+
+<input type="number" id="amount" placeholder="Amount">
+
+<input type="date" id="date">
+
+<button class="add-btn" onclick="addExpense()">Add / Update</button>
+
+</div>
+
+<!-- TABLE -->
+<table id="expenseTable">
+<thead>
+<tr>
+<th>Expenses Name</th>
+<th>Category</th>
+<th>Amount (₹)</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody></tbody>
+</table>
+
+<h3>Total: ₹ <span id="totalAmount">0</span></h3>
+
+</div>
+
+<!-- 🔙 Back Button -->
+<button class="back-btn" onclick="goBack()">⬅ Back</button>
+
+<!-- ➡ Save & Next -->
+<button class="next-btn" onclick="saveAndNext()">Save & Next ➡</button>
+
+<script>
+
+// 🔁 Edit index
+let editIndex = -1;
+
+// ➕ ADD / UPDATE
+function addExpense(){
+
+    let title = document.getElementById("title").value;
+    let category = document.getElementById("category").value;
+    let amount = document.getElementById("amount").value;
+    let date = document.getElementById("date").value;
+
+    if(!title || !amount){
+        alert("Please fill all fields");
+        return;
+    }
+
+    let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+    let newExpense = {title, category, amount, date};
+
+    if(editIndex === -1){
+        expenses.push(newExpense);
+    } else {
+        expenses[editIndex] = newExpense;
+        editIndex = -1;
+    }
+
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+
+    // clear input
+    document.getElementById("title").value = "";
+    document.getElementById("amount").value = "";
+
+    loadExpenses();
+}
+
+// 📥 LOAD
+function loadExpenses(){
+
+    let table = document.querySelector("#expenseTable tbody");
+    let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+    table.innerHTML = "";
+    let total = 0;
+
+    expenses.forEach((e,index)=>{
+
+        total += Number(e.amount);
+
+        table.innerHTML += `
+        <tr>
+            <td>${e.title || "-"}</td>
+            <td>${e.category}</td>
+            <td>₹${e.amount}</td>
+            <td>${e.date || "-"}</td>
+            <td>
+                <button class="edit-btn" onclick="editExpense(${index})">Edit</button>
+                <button class="delete-btn" onclick="deleteExpense(${index})">Delete</button>
+            </td>
+        </tr>
+        `;
+    });
+
+    document.getElementById("totalAmount").innerText = total;
+}
+
+// ✏️ EDIT
+function editExpense(index){
+
+    let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+    let e = expenses[index];
+
+    document.getElementById("title").value = e.title;
+    document.getElementById("category").value = e.category;
+    document.getElementById("amount").value = e.amount;
+    document.getElementById("date").value = e.date;
+
+    editIndex = index;
+}
+
+// ❌ DELETE
+function deleteExpense(index){
+
+    let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+    expenses.splice(index,1);
+
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+
+    loadExpenses();
+}
+
+// 🔙 BACK
+function goBack(){
+    window.location.href = "dashboard.html";
+}
+
+// ➡ SAVE & NEXT
+function saveAndNext(){
+    window.location.href = "transaction.html";
+}
+
+// 🔄 AUTO LOAD
+window.onload = loadExpenses;
+
+</script>
+
+</body>
+</html>

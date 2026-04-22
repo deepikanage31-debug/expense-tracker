@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Expense Tracker</title>
+
+<!-- Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial;
+}
+
+/* HEADER */
+.header{
+    background:#9b6cf1;
+    color:white;
+    text-align:center;
+    padding:15px;
+    font-size:20px;
+}
+
+/* HERO SECTION */
+.hero{
+    text-align:center;
+    padding:60px 20px;
+    background:#f5f5f5;
+}
+
+.hero h1{
+    font-size:32px;
+}
+
+.hero p{
+    color:gray;
+    margin:10px 0 20px;
+}
+
+.hero button{
+    background:#9b6cf1;
+    border:none;
+    padding:12px 25px;
+    color:white;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+/* FEATURES SECTION */
+.features{
+    display:flex;
+    justify-content:space-around;
+    padding:40px 20px;
+    text-align:center;
+}
+
+.card{
+    width:250px;
+}
+
+.card i{
+    font-size:40px;
+    color:#9b6cf1;
+}
+
+.card h3{
+    margin:10px 0;
+}
+
+.card p{
+    color:gray;
+    font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    Expense Tracker
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Track Your Expenses Like Never Before</h1>
+    <p>Take control of your finances with our powerful Expense Tracker application.</p>
+    <button onclick="goSignup()">Sign Up Now</button>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+
+    <!-- Manage Budget -->
+    <div class="card"
+    onclick="openManage()">
+        <i class="bi bi-wallet2"></i>
+        <h3>Manage Your Budget</h3>
+        <p>Easily create and customize budgets to stay on top of your spending.</p>
+    </div>
+
+    <!-- Analyze Expenses -->
+    <div class="card"
+    onclick="openAnalyze()">
+        <i class="bi bi-bar-chart-line"></i>
+        <h3>Analyze Your Expenses</h3>
+        <p>Visualize your expenses with interactive charts and insightful reports.</p>
+    </div>
+
+    
+
+</div>
+
+<script>
+function goSignup(){
+    window.location.href = "register.html"; // change if needed
+}
+/* ✅ IMPORTANT FUNCTION */
+
+function openAnalyze(){
+    window.location.href = "analyze.html";
+}
+function openManage(){
+    window.location.href="MYB.html";
+}
+</script>
+
+</body>
+</html>
